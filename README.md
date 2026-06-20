@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CivicTwin Sentinel
 
 **An AI-driven cyber-physical security platform for smart cities.**
@@ -124,3 +125,6 @@ All reasoning is **deterministic and offline** — reproducible for a demo and f
 * State is stored in `backend/civictwin.db` (SQLite), created automatically. Delete it for a clean slate, or call `POST /reset`.
 * The map uses Leaflet with CARTO dark tiles; markers are vector and render even if tiles are blocked.
 * Data is illustrative (Baku smart-city scenario) and intended for demonstration.
+=======
+# 1337-aiiro2026
+>>>>>>> 2341923c9adc581d4fc212c0a616b1304b7f84bd
