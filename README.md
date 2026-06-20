@@ -40,11 +40,11 @@ uvicorn main:app --port 8000
 
 Running the demo replays three coordinated attack scenarios against the Baku digital twin:
 
-| Scenario | Incident | Severity | Citizens at risk |
-|---|---|---|---|
-| Water SCADA attack | Unauthorized Modbus write + safety-limit breach + telemetry suppression | **CRITICAL** | ~622,300 |
-| Hospital IoT compromise | Firmware tampering + gateway isolation | **HIGH** | ~92,300 |
-| Traffic manipulation | NTCIP signal-timing change | **MEDIUM** | ~145,000 |
+| Scenario | Incident |
+|---|---|
+| Water SCADA attack | Unauthorized Modbus write + safety-limit breach + telemetry suppression |
+| Hospital IoT compromise | Firmware tampering + gateway isolation |
+| Traffic manipulation | NTCIP signal-timing change |
 
 Open any incident to see the full intelligence dossier: AI reasoning narrative, the severity factor breakdown, the animated blast-radius cascade graph, citizen impact, threat-intel matches, the five-agent investigation, the governance-checked response, and four audience-specific reports (SOC / Operators / Executives / Regulators).
 
