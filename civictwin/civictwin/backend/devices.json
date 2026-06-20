@@ -1,0 +1,122 @@
+[
+  {
+    "id": "CAM-001",
+    "type": "camera",
+    "name": "AI Surveillance Camera",
+    "lat": 40.3665,
+    "lon": 49.8330,
+    "status": "online",
+    "manufacturer": "Hikvision",
+    "risk": "low",
+    "last_update": "2026-06-20T10:00:00Z",
+    "location": "Baku Boulevard"
+  },
+  {
+    "id": "CAM-002",
+    "type": "camera",
+    "name": "Facial Recognition Camera",
+    "lat": 40.3640,
+    "lon": 49.8375,
+    "status": "online",
+    "manufacturer": "Dahua",
+    "risk": "medium",
+    "last_update": "2026-06-20T09:55:00Z",
+    "location": "Sabail District"
+  },
+  {
+    "id": "CAM-003",
+    "type": "camera",
+    "name": "License Plate Recognition Camera",
+    "lat": 40.3678,
+    "lon": 49.8312,
+    "status": "offline",
+    "manufacturer": "Axis",
+    "risk": "high",
+    "last_update": "2026-06-20T08:30:00Z",
+    "location": "White City"
+  },
+  {
+    "id": "TRAFFIC-001",
+    "type": "traffic",
+    "name": "Smart Traffic Light",
+    "lat": 40.3655,
+    "lon": 49.8360,
+    "status": "online",
+    "manufacturer": "Siemens",
+    "risk": "low",
+    "last_update": "2026-06-20T10:05:00Z",
+    "location": "Baku Boulevard Intersection"
+  },
+  {
+    "id": "PARK-001",
+    "type": "parking",
+    "name": "Parking Sensor A1",
+    "lat": 40.3632,
+    "lon": 49.8345,
+    "status": "online",
+    "manufacturer": "Bosch",
+    "risk": "low",
+    "last_update": "2026-06-20T10:02:00Z",
+    "location": "Sabail Parking Lot"
+  },
+  {
+    "id": "ENV-001",
+    "type": "environment",
+    "name": "Air Quality Sensor",
+    "lat": 40.3680,
+    "lon": 49.8320,
+    "status": "online",
+    "manufacturer": "Vaisala",
+    "risk": "low",
+    "last_update": "2026-06-20T09:50:00Z",
+    "location": "White City Park"
+  },
+  {
+    "id": "ENERGY-001",
+    "type": "energy",
+    "name": "Smart Street Light",
+    "lat": 40.3648,
+    "lon": 49.8382,
+    "status": "online",
+    "manufacturer": "Philips",
+    "risk": "low",
+    "last_update": "2026-06-20T10:10:00Z",
+    "location": "Boulevard Promenade"
+  },
+  {
+    "id": "EMERG-001",
+    "type": "emergency",
+    "name": "Fire Detection Sensor",
+    "lat": 40.3660,
+    "lon": 49.8305,
+    "status": "online",
+    "manufacturer": "Honeywell",
+    "risk": "medium",
+    "last_update": "2026-06-20T09:45:00Z",
+    "location": "Sabail District Center"
+  },
+  {
+    "id": "CAM-004",
+    "type": "camera",
+    "name": "Traffic Monitoring Camera",
+    "lat": 40.3625,
+    "lon": 49.8390,
+    "status": "online",
+    "manufacturer": "Hikvision",
+    "risk": "low",
+    "last_update": "2026-06-20T10:03:00Z",
+    "location": "Baku Boulevard"
+  },
+  {
+    "id": "BUS-001",
+    "type": "transport",
+    "name": "Bus Tracking Device",
+    "lat": 40.3672,
+    "lon": 49.8348,
+    "status": "online",
+    "manufacturer": "Ericsson",
+    "risk": "low",
+    "last_update": "2026-06-20T10:01:00Z",
+    "location": "White City Bus Stop"
+  }
+]

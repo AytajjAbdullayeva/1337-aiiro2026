@@ -1,0 +1,88 @@
+{
+  "expected_ai_mappings": [
+    {
+      "old": "device_id",
+      "new": "device",
+      "next": "asset",
+      "meaning": "device/asset identifier"
+    },
+    {
+      "old": "event_type",
+      "new": "event",
+      "next": "type",
+      "meaning": "event category"
+    },
+    {
+      "old": "severity",
+      "new": "level",
+      "next": "risk",
+      "meaning": "risk/severity level"
+    },
+    {
+      "old": "source",
+      "new": "origin",
+      "next": "collector",
+      "meaning": "log source / collector module"
+    },
+    {
+      "old": "message",
+      "new": "msg",
+      "next": "description",
+      "meaning": "human-readable message"
+    },
+    {
+      "old": "data.src_ip",
+      "new": "details.source_address",
+      "next": "evidence.client_ip",
+      "meaning": "source/client IP"
+    },
+    {
+      "old": "data.dst_ip",
+      "new": "details.destination_address",
+      "next": "evidence.server_ip",
+      "meaning": "destination/server IP"
+    },
+    {
+      "old": "data.function_code",
+      "new": "details.modbus_function",
+      "next": "evidence.fc",
+      "meaning": "Modbus function code"
+    },
+    {
+      "old": "data.register",
+      "new": "details.register_address",
+      "next": "evidence.holding_register",
+      "meaning": "Modbus register address"
+    },
+    {
+      "old": "data.parameter",
+      "new": "details.process_parameter",
+      "next": "evidence.tag",
+      "meaning": "process parameter/tag"
+    },
+    {
+      "old": "data.old_value",
+      "new": "details.previous_value",
+      "next": "evidence.before",
+      "meaning": "previous value"
+    },
+    {
+      "old": "data.new_value",
+      "new": "details.current_value",
+      "next": "evidence.after",
+      "meaning": "new value"
+    },
+    {
+      "old": "data.authorized",
+      "new": "details.is_authorized",
+      "next": "evidence.auth_status",
+      "meaning": "authorization status"
+    }
+  ],
+  "expected_new_fields": [
+    "details.firmware_log_format",
+    "evidence.auth_status",
+    "details.evasion_suspected",
+    "details.heartbeat_interval_seconds"
+  ]
+}

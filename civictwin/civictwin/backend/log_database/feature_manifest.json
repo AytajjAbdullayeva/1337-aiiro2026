@@ -1,0 +1,42 @@
+{
+  "feature_group": "Collector Trust + AI Schema Evolution",
+  "version": "2026-demo-v1",
+  "features": [
+    {
+      "id": "telemetry_integrity_hash_chain",
+      "name": "Telemetry Integrity Hash Chain",
+      "description": "Every event is chained with the previous event hash to prove telemetry was not modified after ingestion.",
+      "demo_endpoints": ["/collector/integrity/verify", "/collector/events"]
+    },
+    {
+      "id": "firmware_change_detection",
+      "name": "Firmware Change Detection",
+      "description": "Firmware hash/version changes are treated as device compromise signals and reduce trust score.",
+      "demo_endpoints": ["/collector/ingest/firmware", "/collector/firmware", "/collector/trust/devices"]
+    },
+    {
+      "id": "device_fingerprinting",
+      "name": "Device Fingerprinting",
+      "description": "Vendor, model, IP, protocol and device type are hashed into an identity fingerprint to detect spoofed or replaced assets.",
+      "demo_endpoints": ["/collector/devices/register", "/collector/devices", "/collector/trust/devices"]
+    },
+    {
+      "id": "trust_score",
+      "name": "Unified Device Trust Score",
+      "description": "Fingerprint, firmware, config, health, heartbeat and hash-chain integrity are merged into a 0-100 trust score.",
+      "demo_endpoints": ["/collector/trust/devices", "/collector/trust/{device_id}"]
+    },
+    {
+      "id": "auto_template_schema_evolution",
+      "name": "Auto Template & Schema Evolution",
+      "description": "When vendor log fields change, the parser normalizes raw payloads, records schema drift, suggests mappings and creates new parser templates.",
+      "demo_endpoints": ["/collector/logdb/run-scenario/schema-evolution-ai-demo", "/collector/schema/drifts", "/collector/schema/templates"]
+    },
+    {
+      "id": "ai_parser_normalization",
+      "name": "AI Parser Normalization",
+      "description": "Legacy/v2/v3 payloads such as device→device_id, level→severity, evidence.fc→data.function_code are converted to canonical EventIn.",
+      "demo_endpoints": ["/collector/ingest/event", "/collector/logdb/schema-expected-output"]
+    }
+  ]
+}

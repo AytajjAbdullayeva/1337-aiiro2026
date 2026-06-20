@@ -1,0 +1,200 @@
+{
+  "city": "Baku Smart City",
+  "population": 2300000,
+  "description": "Cyber-physical dependency graph. 'feeds' lists downstream assets/services that depend on this node. Used for blast-radius traversal and citizen-impact estimation.",
+  "nodes": [
+    {
+      "asset_id": "substation-01",
+      "device_id": "SUBSTATION-01",
+      "name": "Bibiheybat Power Substation",
+      "type": "power",
+      "criticality": "critical",
+      "zone": "power",
+      "services": [
+        "electricity_distribution"
+      ],
+      "citizens_served": 480000,
+      "feeds": [
+        "water-treatment-01",
+        "pump-station-01",
+        "hospital-01",
+        "telecom-hub-01",
+        "traffic-controller-01"
+      ],
+      "lat": 40.358,
+      "lon": 49.82
+    },
+    {
+      "asset_id": "telecom-hub-01",
+      "device_id": "TELECOM-HUB-01",
+      "name": "Central Telecom Hub",
+      "type": "telecom",
+      "criticality": "high",
+      "zone": "telecom",
+      "services": [
+        "emergency_communications",
+        "scada_backhaul"
+      ],
+      "citizens_served": 600000,
+      "feeds": [
+        "hospital-01",
+        "traffic-controller-01",
+        "water-treatment-01"
+      ],
+      "lat": 40.372,
+      "lon": 49.842
+    },
+    {
+      "asset_id": "water-treatment-01",
+      "device_id": "PLC-WATER-01",
+      "name": "Baku Water Treatment Plant",
+      "type": "water",
+      "criticality": "critical",
+      "zone": "water",
+      "services": [
+        "potable_water",
+        "chlorine_dosing"
+      ],
+      "citizens_served": 320000,
+      "feeds": [
+        "pump-station-01",
+        "hospital-01"
+      ],
+      "lat": 40.369,
+      "lon": 49.829
+    },
+    {
+      "asset_id": "pump-station-01",
+      "device_id": "PUMP-CTRL-01",
+      "name": "District Pump Station",
+      "type": "water",
+      "criticality": "critical",
+      "zone": "water",
+      "services": [
+        "water_pressure",
+        "water_distribution"
+      ],
+      "citizens_served": 210000,
+      "feeds": [
+        "hospital-01"
+      ],
+      "lat": 40.366,
+      "lon": 49.834
+    },
+    {
+      "asset_id": "hospital-01",
+      "device_id": "HOSP-IOT-GW-01",
+      "name": "Central City Hospital",
+      "type": "healthcare",
+      "criticality": "critical",
+      "zone": "healthcare",
+      "services": [
+        "icu",
+        "dialysis",
+        "emergency_care"
+      ],
+      "citizens_served": 92300,
+      "feeds": [],
+      "lat": 40.3705,
+      "lon": 49.8385
+    },
+    {
+      "asset_id": "traffic-controller-01",
+      "device_id": "TRAFFIC-CTRL-28MAY",
+      "name": "28 May Traffic Controller",
+      "type": "transport",
+      "criticality": "high",
+      "zone": "transport",
+      "services": [
+        "traffic_signals",
+        "emergency_vehicle_routing"
+      ],
+      "citizens_served": 145000,
+      "feeds": [],
+      "lat": 40.3648,
+      "lon": 49.836
+    },
+    {
+      "asset_id": "parking-system-01",
+      "device_id": "PARKING-SENSOR-01",
+      "name": "City Parking Grid",
+      "type": "city-service",
+      "criticality": "low",
+      "zone": "city-service",
+      "services": [
+        "parking_availability"
+      ],
+      "citizens_served": 18000,
+      "feeds": [],
+      "lat": 40.3625,
+      "lon": 49.833
+    }
+  ],
+  "services": {
+    "electricity_distribution": {
+      "label": "Electricity Distribution",
+      "consequence": "City-wide power loss; cascading failure of dependent infrastructure",
+      "criticality": "critical"
+    },
+    "emergency_communications": {
+      "label": "Emergency Communications",
+      "consequence": "112 emergency line and first-responder dispatch degraded",
+      "criticality": "critical"
+    },
+    "scada_backhaul": {
+      "label": "SCADA Backhaul Network",
+      "consequence": "Loss of remote monitoring/control across OT sites",
+      "criticality": "high"
+    },
+    "potable_water": {
+      "label": "Potable Water Supply",
+      "consequence": "Unsafe drinking water; public health risk",
+      "criticality": "critical"
+    },
+    "chlorine_dosing": {
+      "label": "Chlorine Dosing Control",
+      "consequence": "Over/under-chlorination; chemical poisoning risk",
+      "criticality": "critical"
+    },
+    "water_pressure": {
+      "label": "Water Pressure",
+      "consequence": "Loss of pressure to hospitals and high-rise districts",
+      "criticality": "critical"
+    },
+    "water_distribution": {
+      "label": "Water Distribution",
+      "consequence": "District-level water outage",
+      "criticality": "high"
+    },
+    "icu": {
+      "label": "Intensive Care Unit",
+      "consequence": "Life-support and monitoring systems at risk",
+      "criticality": "critical"
+    },
+    "dialysis": {
+      "label": "Dialysis Services",
+      "consequence": "Renal patients miss life-critical treatment",
+      "criticality": "critical"
+    },
+    "emergency_care": {
+      "label": "Emergency Care",
+      "consequence": "ER intake and triage disrupted",
+      "criticality": "critical"
+    },
+    "traffic_signals": {
+      "label": "Traffic Signals",
+      "consequence": "Gridlock and increased accident risk at intersections",
+      "criticality": "high"
+    },
+    "emergency_vehicle_routing": {
+      "label": "Emergency Vehicle Routing",
+      "consequence": "Ambulance/fire response time increases",
+      "criticality": "high"
+    },
+    "parking_availability": {
+      "label": "Parking Availability",
+      "consequence": "Minor inconvenience to drivers",
+      "criticality": "low"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "baseline-normal",
+      "name": "Normal city telemetry",
+      "description": "Benign telemetry and normal low-risk events.",
+      "event_ids": [
+        "EVT-001"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "scenario_id": "false-positive-maintenance",
+      "name": "False positive maintenance login",
+      "description": "Looks suspicious, but is approved maintenance.",
+      "event_ids": [
+        "EVT-002"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "scenario_id": "water-scada-attack",
+      "name": "Water SCADA cyber-physical attack",
+      "description": "Unauthorized Modbus write changes chlorine dosing and triggers safety violation.",
+      "event_ids": [
+        "EVT-003",
+        "EVT-004",
+        "EVT-005",
+        "EVT-006"
+      ],
+      "delay_seconds": 1
+    },
+    {
+      "scenario_id": "hospital-iot-compromise",
+      "name": "Hospital IoT compromise",
+      "description": "Firmware mismatch and hospital gateway isolation.",
+      "event_ids": [
+        "EVT-007",
+        "EVT-008"
+      ],
+      "delay_seconds": 1
+    },
+    {
+      "scenario_id": "traffic-manipulation",
+      "name": "Traffic timing manipulation",
+      "description": "Unexpected signal timing change outside schedule.",
+      "event_ids": [
+        "EVT-010"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "scenario_id": "noise-and-schema-evolution",
+      "name": "Noisy Logs + Schema Evolution Demo",
+      "description": "Shows semantic deduplication and automatic parser template/schema drift detection.",
+      "event_ids": [
+        "EVT-NOISE-001",
+        "EVT-NOISE-002",
+        "EVT-NOISE-003",
+        "EVT-NOISE-004",
+        "EVT-NOISE-005",
+        "EVT-NOISE-006",
+        "EVT-NOISE-007"
+      ],
+      "delay_seconds": 0
+    },
+    {
+      "scenario_id": "schema-evolution-ai-demo",
+      "name": "AI Schema Evolution Demo",
+      "description": "Same Modbus and heartbeat events arrive in legacy, vendor-v2 and adapter-v3 formats. AI maps renamed fields and expands parser template.",
+      "event_ids": [
+        "EVT-SCHEMA-001",
+        "EVT-SCHEMA-002",
+        "EVT-SCHEMA-003",
+        "EVT-SCHEMA-004",
+        "EVT-SCHEMA-005"
+      ],
+      "delay_seconds": 1
+    }
+  ]
+}

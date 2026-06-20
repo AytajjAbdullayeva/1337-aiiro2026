@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivicTwin Sentinel — Cyber-Physical Operations Console</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">⬡ CivicTwin</div>
+      <h1>Sentinel</h1>
+      <div class="sub">cyber-physical SOC</div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-label">Operations</div>
+      <button class="nav-item active" data-view="overview"><span class="ico">◳</span> Overview</button>
+      <button class="nav-item" data-view="incidents"><span class="ico">⚠</span> Incidents <span class="badge crit" id="nav-inc">0</span></button>
+      <button class="nav-item" data-view="map"><span class="ico">◉</span> City Map</button>
+      <button class="nav-item" data-view="topology"><span class="ico">⤳</span> Blast Radius</button>
+      <div class="nav-label">Intelligence</div>
+      <button class="nav-item" data-view="threat"><span class="ico">☣</span> Threat Intel <span class="badge" id="nav-ti">0</span></button>
+      <button class="nav-item" data-view="collector"><span class="ico">⌬</span> Log Collector</button>
+      <button class="nav-item" data-view="playbooks"><span class="ico">▤</span> Playbooks <span class="badge" id="nav-pb">0</span></button>
+      <button class="nav-item" data-view="analytics"><span class="ico">▦</span> Analytics</button>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="btn-demo" id="runDemo">▶ Run Full Demo</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="topbar">
+      <h2 id="viewTitle">Overview</h2>
+      <div class="live"><span class="dot"></span> LIVE</div>
+      <div class="threat-pill" id="threatLevel">THREAT · NOMINAL</div>
+      <div class="clock" id="clock">--:--:--</div>
+    </header>
+    <div class="canvas">
+
+      <!-- OVERVIEW -->
+      <section class="view active" id="view-overview">
+        <div class="metrics" id="ovMetrics"></div>
+        <div class="panel">
+          <div class="eyebrow">Mission</div>
+          <h3>What happened · why · what's affected · who's at risk · safest next action</h3>
+          <p class="muted" style="margin-top:8px; line-height:1.6">CivicTwin Sentinel fuses IoT/OT telemetry, ICS protocol monitoring and threat intelligence into a live digital twin of the city's critical infrastructure. It correlates raw signals into incidents, traces cascading blast radius across dependent systems, estimates citizens at risk, and simulates the safest response before any action is taken.</p>
+          <div class="btn-row" style="margin-top:16px">
+            <button class="btn primary" id="ovRunDemo">▶ Run full demo</button>
+            <button class="btn" data-jump="incidents">View incidents</button>
+            <button class="btn" data-jump="topology">Explore blast radius</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="eyebrow">Active incidents</div>
+          <h3 style="margin-bottom:12px">Operational picture</h3>
+          <div id="ovIncidents"><div class="empty-hint">No incidents yet. Run the demo to generate the live picture.</div></div>
+        </div>
+      </section>
+
+      <!-- INCIDENTS -->
+      <section class="view" id="view-incidents">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow" style="font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--amber)">SMART INCIDENT ENGINE</div>
+            <div class="sub">Correlated incidents enriched with severity, blast radius, citizen impact, threat intel, AI reasoning, the agent mesh and a governance-checked response.</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn sm" id="evalBtn">↻ Re-evaluate</button>
+            <button class="btn sm primary" id="incRunDemo">▶ Run demo</button>
+          </div>
+        </div>
+        <div class="inc-layout">
+          <div class="inc-list" id="incList"></div>
+          <div class="inc-detail" id="incDetail"><div class="inc-empty">Select an incident to open the full intelligence dossier.</div></div>
+        </div>
+      </section>
+
+      <!-- MAP -->
+      <section class="view" id="view-map">
+        <div class="section-head"><div><div class="eyebrow" style="color:var(--amber);font-family:var(--mono);font-size:10px;letter-spacing:.2em">DIGITAL TWIN</div><div class="sub">Smart-city devices and critical infrastructure across Baku. Incident sites pulse amber.</div></div></div>
+        <div id="map"></div>
+        <div class="map-legend">
+          <span><i class="dotleg" style="background:var(--cyan)"></i> IoT / smart-city device</span>
+          <span><i class="dotleg" style="background:var(--amber)"></i> Critical infrastructure</span>
+          <span><i class="dotleg" style="background:var(--crit)"></i> Active incident</span>
+        </div>
+      </section>
+
+      <!-- TOPOLOGY / BLAST -->
+      <section class="view" id="view-topology">
+        <div class="section-head"><div><div class="eyebrow" style="color:var(--amber);font-family:var(--mono);font-size:10px;letter-spacing:.2em">DEPENDENCY GRAPH</div><div class="sub">How a compromise cascades through the city. Pick an asset to trace its blast radius and the citizens served downstream.</div></div></div>
+        <div class="panel">
+          <div class="btn-row" id="assetPicker" style="margin-bottom:16px"></div>
+          <div class="blast-wrap"><svg class="blast-svg" id="blastSvg" viewBox="0 0 900 460" preserveAspectRatio="xMidYMid meet"></svg></div>
+          <div id="blastSummary" style="margin-top:14px"></div>
+        </div>
+      </section>
+
+      <!-- THREAT -->
+      <section class="view" id="view-threat">
+        <div class="section-head"><div><div class="eyebrow" style="color:var(--amber);font-family:var(--mono);font-size:10px;letter-spacing:.2em">THREAT INTELLIGENCE</div><div class="sub">MISP-style indicators correlated against live OT telemetry.</div></div></div>
+        <div class="ti-grid" id="tiGrid"></div>
+      </section>
+
+      <!-- COLLECTOR -->
+      <section class="view" id="view-collector">
+        <div class="section-head">
+          <div><div class="eyebrow" style="color:var(--amber);font-family:var(--mono);font-size:10px;letter-spacing:.2em">INTELLIGENT COLLECTOR</div><div class="sub">Schema-evolution parsing, semantic dedup, device trust and tamper-evident hash-chain integrity.</div></div>
+          <div class="btn-row">
+            <button class="btn sm" id="seedBtn">Seed baseline</button>
+            <button class="btn sm" id="integrityBtn">Verify integrity</button>
+          </div>
+        </div>
+        <div class="metrics" id="colMetrics"></div>
+        <div class="panel"><div class="eyebrow">Device Trust Engine</div><div class="tbl-wrap"><table class="tbl" id="trustTbl"></table></div></div>
+        <div class="collector-grid">
+          <div class="panel"><div class="eyebrow">AI Schema Evolution</div><div id="driftList"></div></div>
+          <div class="panel"><div class="eyebrow">Semantic Log Dedup</div><div id="dedupList"></div></div>
+        </div>
+        <div class="panel"><div class="eyebrow">Telemetry events (hash-chained)</div><div class="tbl-wrap"><table class="tbl" id="evtTbl"></table></div></div>
+      </section>
+
+      <!-- PLAYBOOKS -->
+      <section class="view" id="view-playbooks">
+        <div class="section-head">
+          <div><div class="eyebrow" style="color:var(--amber);font-family:var(--mono);font-size:10px;letter-spacing:.2em">ATTACK PLAYBOOK & VALIDATION</div><div class="sub">Confirmed incidents become reusable playbooks, then get re-validated against the current infrastructure.</div></div>
+          <div class="btn-row"><button class="btn sm" id="validateBtn">↻ Re-validate all</button></div>
+        </div>
+        <div class="panel"><div class="eyebrow">Continuous validation</div><div id="valList"></div></div>
+        <div id="pbList"></div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="view" id="view-analytics">
+        <div class="section-head"><div><div class="eyebrow" style="color:var(--amber);font-family:var(--mono);font-size:10px;letter-spacing:.2em">ANALYTICS</div><div class="sub">Aggregate operational metrics across the platform.</div></div></div>
+        <div class="panel"><div class="eyebrow">Incidents by severity</div><div class="bars" id="sevBars"></div></div>
+        <div class="panel"><div class="eyebrow">Citizens at risk by incident</div><div class="bars" id="citBars"></div></div>
+        <div class="panel"><div class="eyebrow">Device trust distribution</div><div class="bars" id="trustBars"></div></div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

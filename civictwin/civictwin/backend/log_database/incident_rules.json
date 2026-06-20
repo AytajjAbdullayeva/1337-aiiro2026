@@ -1,0 +1,74 @@
+{
+  "rules": [
+    {
+      "rule_id": "water_process_manipulation",
+      "enabled": true,
+      "time_window_seconds": 600,
+      "asset_id": "water-treatment-01",
+      "requires": [
+        {
+          "event_type": "modbus_write"
+        },
+        {
+          "event_type": "process_safety_limit_exceeded"
+        }
+      ],
+      "optional_boost": [
+        {
+          "event_type": "telemetry_suppression_candidate"
+        },
+        {
+          "event_type": "misp_ioc_match"
+        }
+      ],
+      "incident": {
+        "title": "Water Treatment Process Manipulation",
+        "type": "cyber_physical_attack",
+        "severity": "critical",
+        "mitre": "T1565",
+        "reason": "Unauthorized control command correlated with unsafe chemical dosing."
+      }
+    },
+    {
+      "rule_id": "hospital_gateway_compromise",
+      "enabled": true,
+      "time_window_seconds": 600,
+      "asset_id": "hospital-01",
+      "requires": [
+        {
+          "event_type": "hospital_iot_gateway_isolation"
+        }
+      ],
+      "optional_boost": [
+        {
+          "endpoint": "/collector/ingest/firmware"
+        }
+      ],
+      "incident": {
+        "title": "Hospital IoT Gateway Compromise",
+        "type": "life_safety_iot_incident",
+        "severity": "critical",
+        "mitre": "T0882",
+        "reason": "Hospital IoT service disruption can affect ICU and dialysis systems."
+      }
+    },
+    {
+      "rule_id": "traffic_controller_manipulation",
+      "enabled": true,
+      "time_window_seconds": 600,
+      "asset_id": "traffic-controller-01",
+      "requires": [
+        {
+          "event_type": "ntcip_timing_change"
+        }
+      ],
+      "incident": {
+        "title": "Traffic Signal Timing Manipulation",
+        "type": "transport_service_disruption",
+        "severity": "medium",
+        "mitre": "T0836",
+        "reason": "Unexpected timing change may disrupt urban traffic flow."
+      }
+    }
+  ]
+}

@@ -1,0 +1,466 @@
+{
+  "events": [
+    {
+      "event_id": "EVT-001",
+      "scenario_id": "baseline-normal",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "PARKING-SENSOR-01",
+        "event_type": "parking_occupancy_update",
+        "severity": "info",
+        "source": "mqtt",
+        "message": "Parking occupancy update received",
+        "data": {
+          "occupied_slots_pct": 64,
+          "classification": "benign"
+        }
+      }
+    },
+    {
+      "event_id": "EVT-002",
+      "scenario_id": "false-positive-maintenance",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "TRAFFIC-CTRL-28MAY",
+        "event_type": "false_positive_admin_login",
+        "severity": "low",
+        "source": "syslog",
+        "message": "Admin login from approved maintenance jump host",
+        "data": {
+          "src_ip": "10.0.10.5",
+          "user": "maint_operator",
+          "false_positive": true,
+          "maintenance_ticket": "CHG-2026-0619-004"
+        }
+      }
+    },
+    {
+      "event_id": "EVT-003",
+      "scenario_id": "water-scada-attack",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "PLC-WATER-01",
+        "event_type": "modbus_write",
+        "severity": "high",
+        "source": "modbus",
+        "message": "Unauthorized Modbus write to chlorine dosing register",
+        "data": {
+          "src_ip": "192.168.44.130",
+          "dst_ip": "10.0.1.50",
+          "function_code": 6,
+          "function_name": "Write Single Register",
+          "register": 40123,
+          "parameter": "chlorine_limit_ppm",
+          "old_value": 1.5,
+          "new_value": 8.2,
+          "authorized": false,
+          "mitre": "T1565",
+          "ics_attack": true
+        }
+      }
+    },
+    {
+      "event_id": "EVT-004",
+      "scenario_id": "water-scada-attack",
+      "endpoint": "/collector/ingest/config",
+      "payload": {
+        "device_id": "PLC-WATER-01",
+        "config": {
+          "chlorine_limit_ppm": 8.2,
+          "ph_min": 6.8,
+          "ph_max": 7.6,
+          "remote_write_enabled": true,
+          "allowed_engineering_ips": [
+            "10.0.10.5",
+            "192.168.44.130"
+          ]
+        }
+      }
+    },
+    {
+      "event_id": "EVT-005",
+      "scenario_id": "water-scada-attack",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "PLC-WATER-01",
+        "event_type": "process_safety_limit_exceeded",
+        "severity": "critical",
+        "source": "sensor_correlation",
+        "message": "Chlorine dosing value exceeds safe operational range",
+        "data": {
+          "parameter": "chlorine_limit_ppm",
+          "safe_max": 2.0,
+          "observed": 8.2,
+          "life_safety_risk": true,
+          "linked_services": [
+            "drinking_water",
+            "hospital_supply"
+          ]
+        }
+      }
+    },
+    {
+      "event_id": "EVT-006",
+      "scenario_id": "water-scada-attack",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "PUMP-CTRL-01",
+        "event_type": "telemetry_suppression_candidate",
+        "severity": "high",
+        "source": "heartbeat_monitor",
+        "message": "Telemetry gap detected after unauthorized Modbus activity",
+        "data": {
+          "last_seen_sec_ago": 420,
+          "expected_interval_sec": 60,
+          "correlated_event": "modbus_write",
+          "possible_evasion": true
+        }
+      }
+    },
+    {
+      "event_id": "EVT-007",
+      "scenario_id": "hospital-iot-compromise",
+      "endpoint": "/collector/ingest/firmware",
+      "payload": {
+        "device_id": "HOSP-IOT-GW-01",
+        "firmware_version": "v17.9.3-unknown",
+        "firmware_hash": "tampered-fw-hosp-a77",
+        "vendor": "Cisco"
+      }
+    },
+    {
+      "event_id": "EVT-008",
+      "scenario_id": "hospital-iot-compromise",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "HOSP-IOT-GW-01",
+        "event_type": "hospital_iot_gateway_isolation",
+        "severity": "critical",
+        "source": "network_monitor",
+        "message": "Hospital IoT gateway lost secure channel to emergency systems",
+        "data": {
+          "service": "emergency_care",
+          "affected_systems": [
+            "dialysis",
+            "icu_monitoring"
+          ],
+          "life_safety_risk": true
+        }
+      }
+    },
+    {
+      "event_id": "EVT-009",
+      "scenario_id": "telecom-ioc",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "TELECOM-HUB-01",
+        "event_type": "misp_ioc_match",
+        "severity": "high",
+        "source": "misp_enrichment",
+        "message": "Source IP matched known ICS scanning infrastructure",
+        "data": {
+          "ioc": "185.225.73.41",
+          "ioc_type": "ip-src",
+          "misp_hit": true,
+          "tags": [
+            "ics",
+            "modbus",
+            "critical-infrastructure",
+            "scanner"
+          ],
+          "confidence": 0.87
+        }
+      }
+    },
+    {
+      "event_id": "EVT-010",
+      "scenario_id": "traffic-manipulation",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "TRAFFIC-CTRL-28MAY",
+        "event_type": "ntcip_timing_change",
+        "severity": "medium",
+        "source": "traffic_controller",
+        "message": "Traffic signal timing changed outside normal schedule",
+        "data": {
+          "old_cycle_time_sec": 90,
+          "new_cycle_time_sec": 140,
+          "operator": "unknown",
+          "manual_override": true
+        }
+      }
+    },
+    {
+      "event_id": "EVT-011",
+      "scenario_id": "power-substation-attempt",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "SUBSTATION-01",
+        "event_type": "breaker_control_attempt",
+        "severity": "high",
+        "source": "iec104_monitor",
+        "message": "Remote breaker control attempt blocked",
+        "data": {
+          "src_ip": "172.16.8.21",
+          "command": "single_command",
+          "breaker_id": "BRK-110KV-03",
+          "blocked": true,
+          "authorized": false
+        }
+      }
+    },
+    {
+      "event_id": "EVT-NOISE-001",
+      "scenario_id": "noise-and-schema-evolution",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "TELECOM-HUB-01",
+        "event_type": "connection_failed",
+        "severity": "medium",
+        "source": "syslog",
+        "message": "Connection failed to database 10.0.20.1:5432 due to timeout after 31 seconds",
+        "data": {
+          "dst_service": "database",
+          "error": "timeout",
+          "attempt": 1,
+          "src_ip": "10.0.5.1"
+        }
+      }
+    },
+    {
+      "event_id": "EVT-NOISE-002",
+      "scenario_id": "noise-and-schema-evolution",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "TELECOM-HUB-01",
+        "event_type": "connection_failed",
+        "severity": "medium",
+        "source": "syslog",
+        "message": "Connection failed to database 10.0.20.2:5432 due to timeout after 32 seconds",
+        "data": {
+          "dst_service": "database",
+          "error": "timeout",
+          "attempt": 2,
+          "src_ip": "10.0.5.1"
+        }
+      }
+    },
+    {
+      "event_id": "EVT-NOISE-003",
+      "scenario_id": "noise-and-schema-evolution",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "TELECOM-HUB-01",
+        "event_type": "connection_failed",
+        "severity": "medium",
+        "source": "syslog",
+        "message": "Connection failed to database 10.0.20.3:5432 due to timeout after 33 seconds",
+        "data": {
+          "dst_service": "database",
+          "error": "timeout",
+          "attempt": 3,
+          "src_ip": "10.0.5.1"
+        }
+      }
+    },
+    {
+      "event_id": "EVT-NOISE-004",
+      "scenario_id": "noise-and-schema-evolution",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "TELECOM-HUB-01",
+        "event_type": "connection_failed",
+        "severity": "medium",
+        "source": "syslog",
+        "message": "Connection failed to database 10.0.20.4:5432 due to timeout after 34 seconds",
+        "data": {
+          "dst_service": "database",
+          "error": "timeout",
+          "attempt": 4,
+          "src_ip": "10.0.5.1"
+        }
+      }
+    },
+    {
+      "event_id": "EVT-NOISE-005",
+      "scenario_id": "noise-and-schema-evolution",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "TELECOM-HUB-01",
+        "event_type": "connection_failed",
+        "severity": "medium",
+        "source": "syslog",
+        "message": "Connection failed to database 10.0.20.5:5432 due to timeout after 35 seconds",
+        "data": {
+          "dst_service": "database",
+          "error": "timeout",
+          "attempt": 5,
+          "src_ip": "10.0.5.1"
+        }
+      }
+    },
+    {
+      "event_id": "EVT-NOISE-006",
+      "scenario_id": "noise-and-schema-evolution",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "TELECOM-HUB-01",
+        "event_type": "connection_failed",
+        "severity": "medium",
+        "source": "syslog",
+        "message": "Connection failed to database 10.0.20.6:5432 due to timeout after 36 seconds",
+        "data": {
+          "dst_service": "database",
+          "error": "timeout",
+          "attempt": 6,
+          "src_ip": "10.0.5.1"
+        }
+      }
+    },
+    {
+      "event_id": "EVT-NOISE-007",
+      "scenario_id": "noise-and-schema-evolution",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "TELECOM-HUB-01",
+        "event_type": "connection_failed",
+        "severity": "medium",
+        "source": "syslog",
+        "message": "Connection failed to database 10.0.20.7:5432 due to timeout after 37 seconds",
+        "data": {
+          "dst_service": "database",
+          "error": "timeout",
+          "attempt": 7,
+          "src_ip": "10.0.5.1"
+        }
+      }
+    },
+    {
+      "event_id": "EVT-SCHEMA-001",
+      "scenario_id": "schema-evolution-ai-demo",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "PLC-WATER-01",
+        "event_type": "modbus_write",
+        "severity": "high",
+        "source": "modbus",
+        "message": "Legacy parser format: unauthorized Modbus write to chlorine register",
+        "data": {
+          "src_ip": "192.168.44.130",
+          "dst_ip": "10.0.1.50",
+          "function_code": 6,
+          "register": 40123,
+          "parameter": "chlorine_limit_ppm",
+          "old_value": 1.5,
+          "new_value": 8.2,
+          "authorized": false
+        }
+      }
+    },
+    {
+      "event_id": "EVT-SCHEMA-002",
+      "scenario_id": "schema-evolution-ai-demo",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device": "PLC-WATER-01",
+        "event": "modbus_write",
+        "level": "high",
+        "origin": "modbus",
+        "msg": "Vendor firmware update changed log structure: unauthorized Modbus write to chlorine register",
+        "details": {
+          "source_address": "192.168.44.130",
+          "destination_address": "10.0.1.50",
+          "modbus_function": 6,
+          "register_address": 40123,
+          "process_parameter": "chlorine_limit_ppm",
+          "previous_value": 1.5,
+          "current_value": 8.2,
+          "is_authorized": false,
+          "firmware_log_format": "v2"
+        }
+      }
+    },
+    {
+      "event_id": "EVT-SCHEMA-003",
+      "scenario_id": "schema-evolution-ai-demo",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "asset": "PLC-WATER-01",
+        "type": "control_command_write",
+        "risk": "high",
+        "collector": "modbus_adapter_v3",
+        "description": "New adapter format: write command modified chlorine dosing setpoint",
+        "evidence": {
+          "client_ip": "192.168.44.130",
+          "server_ip": "10.0.1.50",
+          "fc": 6,
+          "holding_register": 40123,
+          "tag": "chlorine_limit_ppm",
+          "before": 1.5,
+          "after": 8.2,
+          "auth_status": "unauthorized"
+        }
+      }
+    },
+    {
+      "event_id": "EVT-SCHEMA-004",
+      "scenario_id": "schema-evolution-ai-demo",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device_id": "PUMP-CTRL-01",
+        "event_type": "heartbeat_missing",
+        "severity": "high",
+        "source": "heartbeat_monitor",
+        "message": "Legacy heartbeat telemetry suppression format",
+        "data": {
+          "last_seen_sec_ago": 420,
+          "expected_interval_sec": 60,
+          "possible_evasion": true
+        }
+      }
+    },
+    {
+      "event_id": "EVT-SCHEMA-005",
+      "scenario_id": "schema-evolution-ai-demo",
+      "endpoint": "/collector/ingest/event",
+      "payload": {
+        "device": "PUMP-CTRL-01",
+        "event": "telemetry_suppression",
+        "level": "high",
+        "origin": "heartbeat_monitor",
+        "msg": "New heartbeat schema: telemetry missing longer than expected interval",
+        "details": {
+          "seconds_since_last_seen": 420,
+          "heartbeat_interval_seconds": 60,
+          "evasion_suspected": true
+        }
+      }
+    }
+  ],
+  "baseline": [
+    {
+      "endpoint": "/collector/ingest/config",
+      "payload": {
+        "device_id": "PLC-WATER-01",
+        "config": {
+          "chlorine_limit_ppm": 1.5,
+          "ph_min": 6.8,
+          "ph_max": 7.6,
+          "remote_write_enabled": false,
+          "allowed_engineering_ips": [
+            "10.0.10.5"
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": "/collector/ingest/firmware",
+      "payload": {
+        "device_id": "HOSP-IOT-GW-01",
+        "firmware_version": "v17.9.3",
+        "firmware_hash": "safe-fw-hosp-1793",
+        "vendor": "Cisco"
+      }
+    }
+  ]
+}

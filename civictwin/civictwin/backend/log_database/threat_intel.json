@@ -1,0 +1,55 @@
+{
+  "feed": "CivicTwin MISP-style Threat Intelligence",
+  "version": "2026-demo-v1",
+  "updated": "2026-06-18T00:00:00Z",
+  "indicators": [
+    {
+      "type": "ip",
+      "value": "192.168.44.130",
+      "category": "ics_attack_infrastructure",
+      "threat": "Known ICS reconnaissance / Modbus scanner host",
+      "confidence": 90,
+      "tags": ["ics", "modbus", "scanner", "apt-ot"]
+    },
+    {
+      "type": "ip",
+      "value": "10.66.6.66",
+      "category": "command_and_control",
+      "threat": "Suspected OT malware C2 endpoint",
+      "confidence": 85,
+      "tags": ["c2", "malware"]
+    },
+    {
+      "type": "firmware_hash",
+      "value": "fw-malicious-hash",
+      "category": "malware_sample",
+      "threat": "Known malicious PLC firmware implant",
+      "confidence": 95,
+      "tags": ["firmware", "supply-chain", "implant"]
+    },
+    {
+      "type": "firmware_hash",
+      "value": "deadbeefdeadbeefdeadbeefdeadbeef",
+      "category": "malware_sample",
+      "threat": "Tampered firmware image observed in supply-chain compromise",
+      "confidence": 88,
+      "tags": ["firmware", "supply-chain"]
+    },
+    {
+      "type": "domain",
+      "value": "ot-update-cdn.ru",
+      "category": "command_and_control",
+      "threat": "Fake firmware update distribution domain",
+      "confidence": 80,
+      "tags": ["c2", "firmware", "phishing"]
+    },
+    {
+      "type": "ip",
+      "value": "45.137.21.9",
+      "category": "scanner",
+      "threat": "Internet-wide OT port scanner (Shodan-style sweep)",
+      "confidence": 70,
+      "tags": ["scanner", "recon"]
+    }
+  ]
+}

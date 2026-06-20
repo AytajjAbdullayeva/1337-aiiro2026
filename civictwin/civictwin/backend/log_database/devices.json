@@ -1,0 +1,117 @@
+{
+  "devices": [
+    {
+      "device_id": "PLC-WATER-01",
+      "asset_id": "water-treatment-01",
+      "device_type": "PLC",
+      "vendor": "Schneider Electric",
+      "model": "M340",
+      "ip_address": "10.0.1.50",
+      "protocol": "Modbus TCP",
+      "criticality": "critical",
+      "zone": "water",
+      "tags": [
+        "water-treatment",
+        "scada",
+        "chlorine-dosing",
+        "critical-infrastructure"
+      ]
+    },
+    {
+      "device_id": "PUMP-CTRL-01",
+      "asset_id": "pump-station-01",
+      "device_type": "Pump Controller",
+      "vendor": "Siemens",
+      "model": "S7-1200",
+      "ip_address": "10.0.1.51",
+      "protocol": "Modbus TCP",
+      "criticality": "critical",
+      "zone": "water",
+      "tags": [
+        "pump",
+        "water-pressure",
+        "scada"
+      ]
+    },
+    {
+      "device_id": "HOSP-IOT-GW-01",
+      "asset_id": "hospital-01",
+      "device_type": "Hospital IoT Gateway",
+      "vendor": "Cisco",
+      "model": "IR1101",
+      "ip_address": "10.0.2.20",
+      "protocol": "MQTT/Syslog",
+      "criticality": "critical",
+      "zone": "healthcare",
+      "tags": [
+        "hospital",
+        "icu",
+        "dialysis",
+        "life-safety"
+      ]
+    },
+    {
+      "device_id": "TRAFFIC-CTRL-28MAY",
+      "asset_id": "traffic-controller-01",
+      "device_type": "Traffic Controller",
+      "vendor": "Econolite",
+      "model": "Cobalt",
+      "ip_address": "10.0.3.10",
+      "protocol": "NTCIP/Syslog",
+      "criticality": "high",
+      "zone": "transport",
+      "tags": [
+        "traffic",
+        "intersection",
+        "public-transport"
+      ]
+    },
+    {
+      "device_id": "SUBSTATION-01",
+      "asset_id": "substation-01",
+      "device_type": "Power RTU",
+      "vendor": "ABB",
+      "model": "RTU560",
+      "ip_address": "10.0.4.10",
+      "protocol": "IEC-104/Syslog",
+      "criticality": "critical",
+      "zone": "power",
+      "tags": [
+        "power",
+        "substation",
+        "critical-infrastructure"
+      ]
+    },
+    {
+      "device_id": "TELECOM-HUB-01",
+      "asset_id": "telecom-hub-01",
+      "device_type": "Industrial Router",
+      "vendor": "Cisco",
+      "model": "IE-3400",
+      "ip_address": "10.0.5.1",
+      "protocol": "Syslog",
+      "criticality": "high",
+      "zone": "telecom",
+      "tags": [
+        "network",
+        "routing",
+        "emergency-communications"
+      ]
+    },
+    {
+      "device_id": "PARKING-SENSOR-01",
+      "asset_id": "parking-system-01",
+      "device_type": "Parking Sensor",
+      "vendor": "GenericIoT",
+      "model": "PS-100",
+      "ip_address": "10.0.7.15",
+      "protocol": "MQTT",
+      "criticality": "low",
+      "zone": "city-service",
+      "tags": [
+        "parking",
+        "low-impact"
+      ]
+    }
+  ]
+}

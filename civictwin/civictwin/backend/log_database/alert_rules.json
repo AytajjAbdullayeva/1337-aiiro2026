@@ -1,0 +1,54 @@
+{
+  "rules": [
+    {
+      "rule_id": "modbus_unauthorized_write",
+      "enabled": true,
+      "match": {
+        "event_type": "modbus_write",
+        "data.authorized": false
+      },
+      "alert": {
+        "alert_type": "unauthorized_control_command",
+        "severity": "high",
+        "description": "Unauthorized Modbus write command detected."
+      }
+    },
+    {
+      "rule_id": "process_safety_limit_critical",
+      "enabled": true,
+      "match": {
+        "event_type": "process_safety_limit_exceeded"
+      },
+      "alert": {
+        "alert_type": "process_safety_violation",
+        "severity": "critical",
+        "description": "Physical process value exceeded safe range."
+      }
+    },
+    {
+      "rule_id": "firmware_hash_changed",
+      "enabled": true,
+      "match": {
+        "endpoint": "/collector/ingest/firmware"
+      },
+      "alert": {
+        "alert_type": "firmware_integrity_change",
+        "severity": "critical",
+        "description": "Firmware hash changed from known baseline."
+      }
+    },
+    {
+      "rule_id": "misp_ioc_match",
+      "enabled": true,
+      "match": {
+        "event_type": "misp_ioc_match",
+        "data.misp_hit": true
+      },
+      "alert": {
+        "alert_type": "threat_intel_match",
+        "severity": "high",
+        "description": "IOC matched known threat intelligence."
+      }
+    }
+  ]
+}

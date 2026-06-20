@@ -1,0 +1,4 @@
+# The canonical server (../run.py) needs NOTHING — it is pure Python stdlib.
+# These dependencies are ONLY for the optional FastAPI variant (main.py).
+fastapi>=0.110
+uvicorn[standard]>=0.27
