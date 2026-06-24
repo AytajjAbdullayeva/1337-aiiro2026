@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # CivicTwin Sentinel
 
 **An AI-driven cyber-physical security platform for smart cities.**
